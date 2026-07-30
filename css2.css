@@ -1,0 +1,229 @@
+/* ---- GLOBAL RESET & FONTS ---- */
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    scroll-behavior: smooth; /* Smooth scroll between sections */
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    color: #333;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif; /* Luxurious Font */
+}
+
+/* ---- NAVIGATION (Sticky & Blur) ---- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: rgba(255, 255, 255, 0.9); /* Slightly transparent */
+    backdrop-filter: blur(10px); /* Frosted glass effect */
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+    color: #333;
+}
+
+.logo span { color: #d4a373; font-style: italic; }
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover { color: #d4a373; }
+
+.icons { display: flex; gap: 20px; font-size: 18px; cursor: pointer; color: #333; }
+.cart-box { position: relative; }
+.cart-box span {
+    position: absolute; top: -8px; right: -8px;
+    background: #d4a373; color: white;
+    font-size: 10px; padding: 2px 6px; border-radius: 50%;
+}
+
+/* ---- HERO SECTION (Full Screen) ---- */
+.hero-section {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1600') no-repeat center center/cover;
+    background-attachment: fixed; /* Parallax Effect */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 80px;
+    line-height: 1.1;
+    margin: 20px 0;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}
+
+.hero-content span { font-style: italic; color: #ffe4c4; }
+
+.subtitle { letter-spacing: 3px; text-transform: uppercase; font-size: 14px; }
+.description { font-size: 18px; margin-bottom: 30px; font-weight: 300; }
+
+.btn-main {
+    padding: 15px 40px;
+    background: white;
+    color: #333;
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.btn-main:hover { background: #d4a373; color: white; }
+
+/* ---- SECTION STYLING ---- */
+.category-section {
+    padding: 80px 8%;
+    min-height: 80vh; /* Ensures sections are big */
+}
+
+/* Section Colors */
+.white-bg { background: #fff; }
+.cream-bg { background: #f9f7f2; }
+.dark-bg { background: #1a1a1a; color: white; }
+.white-text h2, .white-text p { color: white !important; }
+
+.section-title { text-align: center; margin-bottom: 60px; }
+.section-title h2 { font-size: 40px; font-weight: 400; margin-bottom: 15px; }
+.section-title p { color: #888; font-style: italic; }
+.line {
+    width: 60px; height: 3px; background: #d4a373; margin: 0 auto 15px;
+}
+
+/* ---- PINTEREST MASONRY GRID ---- */
+.pinterest-grid {
+    column-count: 4; /* Number of columns */
+    column-gap: 20px;
+}
+
+.card {
+    break-inside: avoid; /* Prevents cutting images */
+    margin-bottom: 20px;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.card img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    transition: transform 0.5s;
+}
+
+/* Hover Overlay Effect */
+.overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    padding: 20px;
+    color: white;
+    text-align: center;
+    opacity: 0; /* Hidden by default */
+    transform: translateY(20px);
+    transition: 0.4s;
+}
+
+.card:hover img { transform: scale(1.05); }
+.card:hover .overlay { opacity: 1; transform: translateY(0); }
+
+.overlay h3 { font-size: 20px; font-weight: 400; margin-bottom: 5px; }
+.overlay p { font-size: 16px; font-weight: bold; color: #d4a373; margin-bottom: 10px; }
+.overlay button {
+    padding: 8px 20px;
+    background: white;
+    border: none;
+    border-radius: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+.overlay button:hover { background: #d4a373; color: white; }
+
+/* ---- PARALLAX BANNER (Quote) ---- */
+.parallax-banner {
+    height: 300px;
+    background: url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=1600') no-repeat center center/cover;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.parallax-banner::after {
+    content: '';
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+}
+
+.parallax-banner h2 {
+    position: relative; z-index: 2;
+    font-size: 32px;
+    font-style: italic;
+    padding: 0 20px;
+}
+
+/* ---- FOOTER ---- */
+footer {
+    background: #111;
+    color: #fff;
+    padding: 50px;
+    text-align: center;
+}
+
+.footer-content h3 { font-size: 28px; margin-bottom: 10px; }
+.footer-content p { color: #666; font-size: 14px; margin-bottom: 20px; }
+
+.socials i {
+    font-size: 20px;
+    margin: 0 10px;
+    color: #888;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.socials i:hover { color: #fff; }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 1024px) {
+    .pinterest-grid { column-count: 3; }
+    .hero-content h1 { font-size: 60px; }
+}
+
+@media (max-width: 768px) {
+    .pinterest-grid { column-count: 2; }
+    .nav-links { display: none; } /* Mobile Menu hidden for simplicity */
+    .hero-content h1 { font-size: 40px; }
+    .category-section { padding: 50px 5%; }

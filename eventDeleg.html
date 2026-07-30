@@ -1,0 +1,114 @@
+<!-- <!DOCTYPE html>
+<html>
+<body>
+    <div id="parent">
+        <button id="red">click</button>
+        <button id="green">click</button>
+        <button id="blue">click</button>
+    </div>
+</body>
+
+
+<script>
+let parent=document.querySelector("#parent");
+parent.addEventListener("click",function(event){
+    let elem=event.target;
+   if(elem.id === "red"){
+    elem.style.backgroundColor="red";
+   }
+   else if(elem.id === "green"){
+    elem.style.backgroundColor="green";
+   }
+   else if(elem.id === "blue"){
+    elem.style.backgroundColor="blue";
+   }
+})
+</script> -->
+
+
+
+<!-- <!DOCTYPE html>
+<html>
+<body>
+
+    <h2>My To-Do List</h2>
+    
+    <ul id="todo-list" style="cursor:pointer; background: #f4f4f4; padding: 20px;">
+        <li>Buy Milk</li>
+        <li>Study JavaScript</li>
+        <li>Go to Gym</li>
+    </ul>
+
+    <button id="add-item">Add New Task</button>
+
+    <script>
+        // 1. Parent element ko select kiya
+        const list = document.getElementById('todo-list');
+        const btn = document.getElementById('add-item');
+
+        // 2. EVENT DELEGATION: Humne listener sirf Parent (UL) par lagaya
+        list.addEventListener('click', function(event) {
+            
+            // event.target wo element hai jispe asliyat mein click hua hai
+            const targetElement = event.target;
+
+            // Hum check karte hain: Kya click 'LI' par hua hai?
+            if (targetElement.tagName === 'LI') {
+                targetElement.style.textDecoration = 'line-through';
+                targetElement.style.color = 'gray';
+                console.log("Clicked on: " + targetElement.innerText);
+            }
+        });
+
+        // Naya item add karne ka logic (Sirf demo ke liye)
+        btn.addEventListener('click', function() {
+            const newLi = document.createElement('li');
+            newLi.innerText = "New Dynamic Task";
+            list.appendChild(newLi); 
+            // Notice: Humne is naye LI par koi click listener nahi lagaya!
+            // Phir bhi click karne par ye strike-through hoga because of delegation.
+        });
+    </script>
+
+</body>
+</html> -->
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Event Delegation Test</title>
+</head>
+<body>
+
+    <ul id="parent">
+        <li>line one</li>
+        <li>line two</li>
+        <li>line third</li>
+    </ul>
+
+    <button id="btn">click!!</button>
+
+    <script>
+        let button = document.querySelector("#btn");
+        let parent = document.querySelector("#parent");
+
+        // Naya element add karne ke liye
+        button.addEventListener('click', (event) => {
+            let elem = document.createElement("li");
+            elem.textContent = "new list";
+            parent.append(elem);
+        });
+
+        // Event Delegation (List items pe click handle karne ke liye)
+        parent.addEventListener('click', (event) => {
+            if (event.target.tagName === 'LI') {
+                alert("Aapne click kiya: " + event.target.textContent);
+            }
+        });
+    </script>
+</body>
+</html>

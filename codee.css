@@ -1,0 +1,61 @@
+#container{
+    background-color: sandybrown;
+    height:300px;
+    width:500px;
+    display:flex;
+    
+    
+}
+
+div{
+    flex-direction: row;
+    gap: 5px;
+    position: relative;
+
+}
+
+#green{
+    background-color: green;
+    height:60px;
+    width:300px;
+    top:6px;
+
+
+}
+
+#orange{
+    background-color: rgb(255, 111, 0);
+    height:60px;
+    width:100px;
+    top:6px;
+}
+#grey{
+  background-color: grey;
+  height:30px;
+  width:150px;
+  top:6px;
+}
+#purple{
+    background-color: purple;
+    top:95px;
+    height:50pX;
+    width:150PX;
+    right:370px;
+}
+
+#purpl{
+    background-color: plum;
+    height:60px;
+    width:100px;
+    top:100px;
+    right:250px;
+    position:absolute;
+}
+#brown{
+    right:180px;
+    background-color:brown ;
+    width:150px;
+    top:80PX;
+    height:60px;
+    position: relative;
+}

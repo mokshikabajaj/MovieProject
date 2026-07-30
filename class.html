@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <head> 
+        <script src="class.js" ></script>
+
+    </head>
+    <body>
+        <input type="text" id="txtbox">
+        <div class="container">
+            <h1>Some text goes here .</h1>
+            <button id="btn">DELETE</button>
+        </div>
+
+
+        <script>
+            // let btn=document.getElementById("btn");
+            // let elem=document.getElementById("txtbox");
+        //     const ol=document.createElement("ol");
+        //     document.body.appendChild(ol);
+        //     elem.addEventListener("change",()=>{
+                
+        //     let list=document.createElement("li");
+        //     list.textContent=elem.value;
+        //     ol.appendChild(list);
+        //     elem.value="";
+
+        //     list.addEventListener("click",()=>{
+        //         list.remove();
+        //     })         
+        // })
+        //     btn.addEventListener("click",()=>{
+        //         ol.lastElementChild.remove();
+        //     })
+
+            setTimeout(()=>{
+                setTimeout(()=>{
+                    setTimeout(()=>{
+                        Console.log("most inner")
+                    },500)
+              console.log("inner");  },3500)
+           console.log("outer"); },3500);
+
+
+        </script>
+
+    </body>
+</html>

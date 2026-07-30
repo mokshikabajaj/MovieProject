@@ -1,0 +1,120 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Year</th>
+                <th>Genre</th>
+                <th>Rating</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+    <script>
+        document.body.onload=async function () {
+            const res =await fetch("https://feecq.github.io/api/movies.json")
+            const data = await res.json();
+
+            data.forEach(movie => {
+                const tr=document.createElement("tr");
+                for(const key in movie){
+                    if(key=="id")continue;
+                    const td=document.createElement("td");
+                    td.innerText=movie[key];
+                    tr.append(td);
+                }
+                document.querySelector("tbody").append(tr);
+            });
+        }
+    </script>
+</body>
+</html> -->
+
+
+// task 2:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+        }
+
+        #container{
+            display:flex;
+            flex-wrap:wrap;
+            gap:20px;
+            justify-content:center;
+            margin-top:20px;
+        }
+
+        .card{
+            width:220px;
+            background:white;
+            border-radius:10px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.2);
+            overflow:hidden;
+            text-align:center;
+            padding-bottom:10px;
+        }
+
+        .card img{
+            width:100%;
+            height:300px;
+            object-fit:cover;
+        }
+
+        .card h3{
+            margin:10px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="container"></div>
+
+<script>
+document.body.onload = async () => {
+
+    const res = await fetch("https://feecq.github.io/api/movies.json");
+    const data = await res.json();
+
+    const container = document.getElementById("container");
+
+    data.forEach(movie => {
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const img = document.createElement("img");
+    img.src = "https://" + movie.poster;
+
+    const title = document.createElement("h3");
+    title.innerText = movie.title;
+
+    card.append(img, title);
+    container.append(card);
+
+});
+    img.onerror = function () {
+    this.src = "https://via.placeholder.com/220x300?text=No+Image";
+};
+}
+</script>
+
+</body>
+</html>

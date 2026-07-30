@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Delegation Demo</title>
+</head>
+<body>
+
+    <ul id="parent">
+        <li>line one</li>
+        <li>line two</li>
+        <li>line third</li>
+    </ul>
+
+    <button id="btn">Click to Add List Item!!</button>
+
+    <script>
+        // Select elements
+        let button = document.querySelector("#btn");
+        let parent = document.querySelector("#parent");
+
+        // 1. New element banane ka logic
+        button.addEventListener('click', (event) => {
+            let elem = document.createElement("li");
+            elem.textContent = "New list item " ;
+            parent.append(elem);
+        });
+
+        // 2. Event Delegation ka logic (Bubbling ka fayda)
+        parent.addEventListener('click', (event) => {
+            // Check: Click LI par hua hai ya nahi
+            if (event.target.tagName === 'LI') {
+                alert("Aapne click kiya: " + event.target.textContent);
+                // Style bhi change karke dekhte hain
+                event.target.style.color = "red";
+            }
+        });
+    </script>
+</body>
+</html>

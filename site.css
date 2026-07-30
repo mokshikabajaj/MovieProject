@@ -1,0 +1,66 @@
+nav{
+    background-color: darkblue;
+    height:50px;
+    color:white;
+}
+#container{
+    height: 1000px;
+    width:1000px;
+    background-color: blue;
+    
+    
+}
+#info{
+    height:350px;
+    width:250px;
+    background-color: white;
+    border-radius: 5%;
+    margin:30px;
+    padding:20px;
+    
+}
+body{
+    
+}
+#hidden{
+    color:white;
+}
+#discover{
+    background-color:lawngreen;
+    color:white;
+    border-radius: 7%;
+    border-color: lawngreen;
+}
+#contact{
+    background-color:rgb(252, 101, 13);
+    color:white;
+    border-radius: 7%;
+    border-color: rgb(252, 101, 13);
+}
+#form_send{
+    background-color: lawngreen;
+    color:white;
+    border: lawngreen;
+    border-radius: 7%;
+    width:200px;
+    height:30px;
+}
+.lastB{
+    background-color: gainsboro;
+    /* height:50px;
+    width:200px; */
+    gap:6px;
+    display:inline-block;
+    border-radius:7%;
+}
+span{
+    color:orange;
+}
+.main{
+    display:flex;
+}
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}

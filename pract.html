@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<body>
+    //1.
+<button id="btn" style="background-color:red">hi</button>
+    //2.
+<button id="btn2" style="background-color:rgb(212, 0, 255)">hi</button>
+    //3.
+<input type="text" id="inputBox" placeholder="write here">
+<p id="output">its raining </p>
+//4.
+<div id="box" style="background-color:pink ; width:100px; height: 110px "> </div>
+//5.
+<button class="inc">+</button>
+<span id="count">0</span>
+<button class="dec">-</button>
+</body>
+</html>
+<script>
+    let elem=document.getElementById("btn");
+    elem.addEventListener("click",function(){
+        elem.textContent="Helllo";
+    })
+    let elem2=document.getElementById("btn2");
+    let colors=["red","blue","pink","black","gold"];
+    let i=0;
+    elem2.addEventListener("click",function(){
+        document.body.style.backgroundColor=colors[i];
+        i++;
+        if(i>colors.length){
+            i=0;
+        }
+    })
+    let outputElem=document.querySelector("#output");
+    let inputElem=document.querySelector("#inputBox");
+    inputElem.addEventListener("input",function(){
+        let txt=inputElem.value;
+        outputElem.textContent=txt;
+        console.log(outputElem);
+    })
+    let container=document.querySelector("#box");
+    container.addEventListener("mouseover",function(){
+        container.style.backgroundColor="violet";
+        
+    })
+    container.addEventListener("mouseout",function(){
+        container.style.backgroundColor="pink";
+        
+    })
+    let count = 0;
+    let display=document.querySelector("#count");
+    let incr=document.querySelector(".inc");
+    let decr=document.querySelector(".dec");
+    incr.addEventListener("click",function(){
+        count++;
+        display.textContent=count;
+    })
+    decr.addEventListener("click",function(){
+        count--;
+         display.textContent=count;
+    })
+    
+    
+
+
+</script>
