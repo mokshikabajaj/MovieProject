@@ -13,7 +13,7 @@ const mainContainer=document.getElementById("mainContainer");
 
 getMovies();
 async function getMovies(){
-    
+
     try{
         const response=await fetch(`${BASE_URL}/movie/top_rated?api_key=${API_KEY}`)
         const data=await response.json()
@@ -33,7 +33,7 @@ function displayMovie(movies){
         const card=document.createElement("div")
         const poster=IMAGE + movie.poster_path;
         card.innerHTML=`
-        <img src="${poster}/>"
+        <img src="${poster}"/>
         <p>${movie.title}</p>
         <p>${movie.release_date}</p>
         <p class="rating">${movie.vote_average}</p>
@@ -43,3 +43,40 @@ function displayMovie(movies){
         mainContainer.appendChild(card);
     });
 }
+
+
+
+searchBtn.addEventListener("click", async () => {
+    const movie = searchInput.value.trim();
+
+    if (movie === "") {
+        message.textContent = "Please enter a movie name.";
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${BASE_URL}/search/movie?api_key=${API_KEY}&query=${encodeURIComponent(movie)}`
+        );
+
+        const data = await response.json();
+        
+
+        if (!response.ok) {
+            message.textContent = data.status_message;
+            return;
+        }
+
+        if (data.results.length === 0) {
+            message.textContent = "Movie not found!";
+            return;
+        }
+
+        message.textContent = "";
+        displayMovie(data.results);
+
+    } catch (error) {
+        message.textContent = "Something went wrong!";
+        console.log(error);
+    }
+});

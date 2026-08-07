@@ -1,12 +1,14 @@
 body{
     margin:0px;
-    background-color:black;
+    background-color:#121212;
+    color:white;
 }
 
 header{
     display:flex;
     justify-content: center;
     gap:10px;
+    padding:20px;
 
 }
 input{
@@ -33,8 +35,16 @@ button{
     #mainContainer img{
         width:100%;
         height: 300px;
+         object-fit:cover;
+        border-radius:10px;
         padding:10px;
     }
     .rating{
         color:gold;
     }
+    #mainContainer div{
+    text-align:center;
+    padding:10px;
+    border-radius: 10px;
+    padding:10px;
+}
